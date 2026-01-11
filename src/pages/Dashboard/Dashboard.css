@@ -38,6 +38,12 @@
     gap: var(--spacing-4);
 }
 
+@media (max-width: 480px) {
+    .quick-actions {
+        flex-direction: column;
+    }
+}
+
 .next-dose-card {
     background: linear-gradient(135deg, var(--color-primary-bg) 0%, #ffffff 100%);
     border-color: var(--color-primary-text);

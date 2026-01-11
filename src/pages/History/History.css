@@ -7,6 +7,16 @@
     overflow: hidden;
 }
 
+@media (max-width: 640px) {
+    .history-container {
+        overflow-x: auto;
+    }
+
+    .history-table {
+        min-width: 600px;
+    }
+}
+
 .history-table {
     width: 100%;
     border-collapse: collapse;

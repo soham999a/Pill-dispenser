@@ -58,3 +58,17 @@
     font-size: 0.875rem;
     font-weight: 500;
 }
+
+@media (max-width: 480px) {
+    .auth-header {
+        padding: var(--spacing-6) var(--spacing-4) var(--spacing-2);
+    }
+
+    .auth-form {
+        padding: 0 var(--spacing-4) var(--spacing-6);
+    }
+
+    .auth-card {
+        border-radius: var(--radius-lg);
+    }
+}

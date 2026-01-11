@@ -51,6 +51,29 @@ const Sidebar = () => {
     );
 };
 
+const BottomNav = () => {
+    return (
+        <nav className="bottom-nav">
+            <NavLink to="/dashboard" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <LayoutDashboard size={20} />
+                <span>Dashboard</span>
+            </NavLink>
+            <NavLink to="/schedule" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <Calendar size={20} />
+                <span>Schedule</span>
+            </NavLink>
+            <NavLink to="/history" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <History size={20} />
+                <span>History</span>
+            </NavLink>
+            <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+                <Settings size={20} />
+                <span>Settings</span>
+            </NavLink>
+        </nav>
+    );
+};
+
 export default function Layout() {
     return (
         <div className="layout">
@@ -58,6 +81,7 @@ export default function Layout() {
             <main className="main-content">
                 <Outlet />
             </main>
+            <BottomNav />
         </div>
     );
 }
