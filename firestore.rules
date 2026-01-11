@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper to check if the document belongs to the current user
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // 1. Users collection: Only the user can read/write their own profile
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow update: if isOwner(userId) && 
+                    // Protect sensitive fields if needed
+                    (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['email']));
+      allow create: if isOwner(userId);
+    }
+
+    // 2. Devices collection
+    match /devices/{deviceId} {
+      // User Access
+      allow read: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.ownerId == request.auth.uid &&
+                    // Users can update everything EXCEPT status, lastPing, and battery (device updates these)
+                    !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'heartbeat', 'battery']);
+      allow create: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid;
+
+      // ESP32 Access (Device-level security)
+      // Note: In a production app, you'd use a custom claim or a secure device token.
+      // For this academic project, we allow the device to update specific fields.
+      allow update: if 
+        // Restricted fields that the ESP32 is allowed to "report"
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'heartbeat', 'battery', 'currentCommand']) &&
+        // Ensure it's only updating the command status to 'COMPLETED' or 'FAILED'
+        (request.resource.data.currentCommand.status in ['COMPLETED', 'FAILED', 'PENDING']);
+    }
+
+    // 3. Dispense Logs collection
+    match /dispenseLogs/{logId} {
+      // User can read logs for their device
+      allow read: if isAuthenticated() && 
+        get(/databases/$(database)/documents/devices/$(resource.data.deviceId)).data.ownerId == request.auth.uid;
+      
+      // Allow creation of logs (Device or User)
+      allow create: if isAuthenticated() || 
+        // Device write logic: Ensure the deviceId in the log matches a valid device
+        exists(/databases/$(database)/documents/devices/$(request.resource.data.deviceId));
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

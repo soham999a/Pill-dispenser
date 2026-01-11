@@ -1,0 +1,178 @@
+:root {
+  /* Brand Colors */
+  --color-primary-bg: #ebf8ff;
+  --color-primary-text: #2b6cb0;
+  --color-primary-dark: #2c5282;
+
+  /* Accents */
+  --color-teal: #38b2ac;
+  --color-teal-dark: #319795;
+  --color-green: #48bb78;
+  /* Success */
+  --color-red: #f56565;
+  /* Alert/Danger */
+  --color-red-light: #fff5f5;
+  --color-yellow: #ecc94b;
+  /* Warning */
+
+  /* Neutrals */
+  --color-white: #ffffff;
+  --color-gray-50: #f7fafc;
+  --color-gray-100: #edf2f7;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e0;
+  --color-gray-400: #a0aec0;
+  --color-gray-500: #718096;
+  --color-gray-600: #4a5568;
+  --color-gray-700: #2d3748;
+  --color-gray-800: #1a202c;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+
+  /* Components */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  --transition: all 0.2s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Utilities */
+.u-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+}
+
+.u-flex {
+  display: flex;
+}
+
+.u-items-center {
+  align-items: center;
+}
+
+.u-justify-between {
+  justify-content: space-between;
+}
+
+.u-justify-center {
+  justify-content: center;
+}
+
+.u-flex-col {
+  flex-direction: column;
+}
+
+.u-gap-2 {
+  gap: var(--spacing-2);
+}
+
+.u-gap-4 {
+  gap: var(--spacing-4);
+}
+
+.u-gap-6 {
+  gap: var(--spacing-6);
+}
+
+.u-text-center {
+  text-align: center;
+}
+
+.u-font-bold {
+  font-weight: 700;
+}
+
+.u-font-medium {
+  font-weight: 500;
+}
+
+.u-text-sm {
+  font-size: 0.875rem;
+}
+
+.u-text-lg {
+  font-size: 1.125rem;
+}
+
+.u-text-xl {
+  font-size: 1.25rem;
+}
+
+.u-text-2xl {
+  font-size: 1.5rem;
+}
+
+.u-text-primary {
+  color: var(--color-primary-text);
+}
+
+.u-text-gray {
+  color: var(--color-gray-500);
+}
+
+.u-text-red {
+  color: var(--color-red);
+}
+
+.u-mt-4 {
+  margin-top: var(--spacing-4);
+}
+
+.u-mb-4 {
+  margin-bottom: var(--spacing-4);
+}
+
+.u-p-4 {
+  padding: var(--spacing-4);
+}
+
+.u-full-width {
+  width: 100%;
+}
+
+.u-hidden {
+  display: none;
+}

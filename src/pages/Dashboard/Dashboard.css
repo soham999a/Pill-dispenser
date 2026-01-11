@@ -1,0 +1,56 @@
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-6);
+    margin-top: var(--spacing-6);
+}
+
+.status-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-gray-400);
+}
+
+.status-dot.online {
+    background-color: var(--color-green);
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.2);
+}
+
+.status-dot.offline {
+    background-color: var(--color-red);
+}
+
+.quick-actions {
+    display: flex;
+    gap: var(--spacing-4);
+}
+
+.next-dose-card {
+    background: linear-gradient(135deg, var(--color-primary-bg) 0%, #ffffff 100%);
+    border-color: var(--color-primary-text);
+}
+
+.next-dose-time {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    line-height: 1;
+}
+
+.next-dose-detail {
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+}
